@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Atlas · who researches what, at any university</title>
+    <meta
+      name="description"
+      content="Map researchers, topics, trends and publications at any university with the open OpenAlex scholarly graph."
+    />
+    <meta name="theme-color" content="#2563eb" />
+    <meta property="og:title" content="Research Atlas" />
+    <meta
+      property="og:description"
+      content="See who researches what at any university: heatmaps, trends and papers from OpenAlex."
+    />
+    <meta property="og:image" content="https://vinpreet.github.io/research-atlas/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/research-atlas/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.openalex.org" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      (function () {
+        var t = null;
+        try {
+          t = JSON.parse(localStorage.getItem('ra:theme') || 'null');
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t =
+            window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Research Atlas needs JavaScript to query the OpenAlex API.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
