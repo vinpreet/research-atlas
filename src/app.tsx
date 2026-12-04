@@ -359,7 +359,6 @@ export function App({ client, clearCache, rateSignal }: AppProps) {
       <a class="skip-link" href="#main">
         Skip to content
       </a>
-      <div class="bg-glow" aria-hidden="true" />
       <Header
         theme={theme}
         onTheme={changeTheme}
@@ -373,7 +372,7 @@ export function App({ client, clearCache, rateSignal }: AppProps) {
             <div class="hero-copy">
               <p class="eyebrow">Open research intelligence</p>
               <h1>
-                See <span class="grad-text">who researches what</span> at any university.
+                See <em class="hero-em">who researches what</em> at any university.
               </h1>
               <p class="lede">
                 Pick an institution and a few topics. Research Atlas maps the people, trends and

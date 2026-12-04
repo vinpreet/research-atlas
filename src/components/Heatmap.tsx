@@ -251,6 +251,12 @@ export function Heatmap(p: Props) {
         </span>
         <span class="legend-note">Log scale per topic column · Viridis (colour-blind safe)</span>
       </footer>
+      {p.rows.length > 0 && (
+        <p class="fig-caption">
+          <span class="fig-no">Fig. 1</span> Matched works per researcher and topic for{' '}
+          {p.rows.length} of {p.totalRows} affiliated researchers.
+        </p>
+      )}
     </section>
   );
 }

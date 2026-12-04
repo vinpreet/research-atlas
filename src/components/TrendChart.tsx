@@ -214,6 +214,13 @@ export function TrendChart({ trend, currentYear }: Props) {
           )}
         </div>
       )}
+      <p class="fig-caption">
+        <span class="fig-no">Fig. 2</span>{' '}
+        {relative
+          ? 'Works per year by topic, indexed to each topic’s peak'
+          : 'Works per year by topic'}
+        , {trend.years[0]}–{trend.years[n - 1]}.
+      </p>
       {partialIdx >= 0 && (
         <p class="footnote">Dashed segment: {currentYear} is still being indexed.</p>
       )}

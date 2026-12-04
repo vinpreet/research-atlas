@@ -4,27 +4,51 @@ import type { Preset } from '../lib/presets';
 
 export type Theme = 'light' | 'dark';
 
+/** Wordmark glyph: a graticule globe with a compass needle. */
 export function Logo() {
   return (
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#7c3aed" />
-          <stop offset="1" stop-color="#2563eb" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="9" fill="url(#lg)" />
-      <g fill="#fff">
-        <rect x="7" y="7" width="5" height="5" rx="1.2" opacity=".45" />
-        <rect x="13.5" y="7" width="5" height="5" rx="1.2" opacity=".75" />
-        <rect x="20" y="7" width="5" height="5" rx="1.2" />
-        <rect x="7" y="13.5" width="5" height="5" rx="1.2" opacity=".75" />
-        <rect x="13.5" y="13.5" width="5" height="5" rx="1.2" />
-        <rect x="20" y="13.5" width="5" height="5" rx="1.2" opacity=".45" />
-        <rect x="7" y="20" width="5" height="5" rx="1.2" />
-        <rect x="13.5" y="20" width="5" height="5" rx="1.2" opacity=".45" />
-        <rect x="20" y="20" width="5" height="5" rx="1.2" opacity=".75" />
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="16" cy="16" r="13" />
+        <ellipse cx="16" cy="16" rx="6" ry="13" stroke-width="1" />
+        <path d="M3 16h26M5 9.5h22M5 22.5h22" stroke-width="1" />
       </g>
+      <path d="M16 6.5 18.6 16h-5.2Z" fill="var(--accent-2)" />
+      <path d="M13.4 16h5.2L16 25.5Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+// Faint contour lines and a graticule behind the header, generated once at load.
+const CONTOURS = [1, 2, 3, 4, 5, 6, 7].map((k) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 48; i++) {
+    const t = (i / 48) * Math.PI * 2;
+    const r = k * 20 * (1 + 0.14 * Math.sin(3 * t + k * 0.7) + 0.06 * Math.cos(5 * t - k));
+    pts.push(
+      `${(560 + r * 1.7 * Math.cos(t)).toFixed(1)},${(30 + r * 0.6 * Math.sin(t)).toFixed(1)}`,
+    );
+  }
+  return `M${pts.join('L')}Z`;
+});
+const MERIDIANS = Array.from({ length: 16 }, (_, i) => {
+  const x = i * 48;
+  return `M${x} 0Q${x + 10} 32 ${x} 64`;
+}).join('');
+
+function Graticule() {
+  return (
+    <svg
+      class="graticule"
+      viewBox="0 0 720 64"
+      preserveAspectRatio="xMaxYMid slice"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={`${MERIDIANS}M0 21.5H720M0 42.5H720`} stroke-dasharray="2 4" />
+      {CONTOURS.map((d) => (
+        <path d={d} key={d} />
+      ))}
     </svg>
   );
 }
@@ -44,6 +68,7 @@ export function Header({ theme, onTheme, onSettings, onHome, rate }: HeaderProps
       : null;
   return (
     <header class="topbar">
+      <Graticule />
       <a
         href="./"
         class="brand"
@@ -53,9 +78,7 @@ export function Header({ theme, onTheme, onSettings, onHome, rate }: HeaderProps
         }}
       >
         <Logo />
-        <span class="brand-name">
-          Research <span class="grad-text">Atlas</span>
-        </span>
+        <span class="brand-name">Research Atlas</span>
       </a>
       <nav class="topbar-actions" aria-label="App">
         {pct != null && (
@@ -130,7 +153,10 @@ export function Presets({ presets, onPick }: { presets: Preset[]; onPick: (p: Pr
             onClick={() => onPick(p)}
             style={{ '--i': i }}
           >
-            <span class="preset-kicker">{p.place}</span>
+            <span class="preset-kicker">
+              <span>{p.place}</span>
+              <span class="preset-no">RA·{String(i + 1).padStart(3, '0')}</span>
+            </span>
             <span class="preset-title">{p.title}</span>
             <span class="preset-inst">{p.institutionName}</span>
             <span class="preset-blurb">{p.blurb}</span>

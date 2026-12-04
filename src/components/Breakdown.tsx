@@ -77,6 +77,9 @@ export function Breakdown({ rows, institutionName }: { rows: HeatRow[]; institut
               </p>
             )}
             <Bars buckets={units.buckets} label="Researchers by sub-unit" />
+            <p class="fig-caption">
+              <span class="fig-no">Fig. 3</span> Researchers by sub-unit.
+            </p>
             <p class="footnote">
               Sub-units come from the OpenAlex institution hierarchy (lineage), not from staff
               directories. Researchers can belong to several.
@@ -85,6 +88,9 @@ export function Breakdown({ rows, institutionName }: { rows: HeatRow[]; institut
         ) : (
           <>
             <Bars buckets={fields} label="Researchers by primary field" />
+            <p class="fig-caption">
+              <span class="fig-no">Fig. 3</span> Researchers by primary field.
+            </p>
             <p class="footnote">
               Field of each researcher’s most frequent OpenAlex topic: a proxy for discipline, not
               an official department.
